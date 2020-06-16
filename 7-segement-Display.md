@@ -1,0 +1,1 @@
+![](https://www.electronics-tutorials.ws/wp-content/uploads/2013/10/segment4.gif?fit=277%2C236)
