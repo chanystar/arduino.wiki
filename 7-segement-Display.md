@@ -40,8 +40,51 @@
 
 ![](https://github.com/chanystar/arduino/blob/master/7_segmentDisplay/4.PNG)
 
+그러면 하나의 "7-segment display" 에 대해 우리는 진리표를 만들 수 있다. 이 진리표는 아래와 같이 0부터 9까지 십진수를 명령에 의해 "7-segment display"에 표시할 수 할 수 있다.
+
 ![](https://github.com/chanystar/arduino/blob/master/7_segmentDisplay/5.PNG)
 
+## Driving a 7-segment Display
+
+"7-segment display"가 하나의 display 로 간주 될 수 있지만, 여전히 하나의 패키지 안에 7개의 개별적인 LED 이다. 이러한 LED는  과전류로부터 보호가 필요하다. LED 들은 순방향 전류에 비례하여 방출된 광자의 양과 함께 순방향 바이어스 인 경우에만, 빛을 생성한다.
+
+대략 선형으로 전류가 증가함에 따라 LED의 광자의 세기가 증가한다는 것을 의미한다. 그래서 이 순방향 전류는 LED segment  의 손상을 방지하는 외부 저항에 의해 안전한 값으로 조절하고 제한하여야 한다.
+
+순방향 전압은 빨간색 LED를 가로질러 매우 낮으며, 약 2~2.2v이다(파란색과 하얀색 LED 들은 3.6  volt 로 높을 수 있다). 적절하게 빛을 내기 위해서, LED segment 들은 하나의 voltage source 에 연결되어야 한고, 이 순방향 전압값을 초과하고, 원하는 값에 따른 순방향 전류를 제한하기 위해 사용된 하나의 직렬저항에 연결되어야 한다.
+
+일반적으로 빨간색의 7-segment display 표준은 각 LED segment 가 적절히 빛을 내기 위해 약 15mA에 맞춰야 한다. 그래서 5V 디지털 논리 회뢰에서 전류를 제한하는 저항의 값은 가장 높은 선호 값으로 약 200옴(5v-2v)/15mA, or 220옴이 될 것이다. 
+
+따라서  display 의 segment 들이 어떻게 연결되는지 이해하려면 아래 회로를 이해하세요.
+
+![](https://github.com/chanystar/arduino/blob/master/7_segmentDisplay/6.PNG)
+
+
+***
+
+이번 예제에서는 CA display의 segment 들이 어떻게 스위치를 사용하여 빛을 낸다. 스위치를 누르면, 전류는  LED의 "a" segment 를 통해 전류가 흐르는 회로를 구성할  것이다. 이 때, segment 는 'a'핀과 0 volt 에 연결된 저항에 전류가 흐른다. 그 후 오직 'a' segment 만 켜질 것이다. 그래서 CA display 에서 LED segement 를 활성화 시키기 위해서 'a'의 LOW 설정이 필요하다. 
+
+그러나 display에서 숫자 "4"가 표시되길 원한다고 가정해봅시다. 그러면 스위치를 누르면 b,c,f,g 와 해당 LED segment 들과 상호연결되어 빛을 낼 것이다. 마찬가지로 "7"은 a,b,c 가 빛을 낼 것이다. 그러나 7-segment display를 각가의 스위치를 이용하여 빛을 내는 것은 매우 실용적이지 않다.
+
+7-segment display들은 보통 CMOS 4511과 같은 7-segment decoder/driver로 알려진 특별한 집적회로에 의해 구동된다. 이러한 7-segment display driver 는 이진수로 코드된 십진수 또는 BCD로 알려져 있다. BCD는 CA와 CC display들에 빛을 내게 할 수 있다. 그러나 널리 사용되는 TTL7447 처럼 많은 싱글 또는 듀얼 display driver들을 이용할 수 있다.
+
+이 BCD-to-7 segment decoder/driver 는 각각 1, 2, 4, 8의 이진수 가중치의 자릿 수로  입력 값으로 라벨되어진 A,B,C,D 를 취하고, 7개의 출력값은 숫자 LED display 의 10진수를 표시하기위해 적절한 segment 들에 전류를 흐르게 할 것이다. 
+
+CD4511 의 디지털 출력들은 보통 CMOS 출력들과 다르다. CD4511은 색깍이 다른 LED diplay들을 사용하고 구동시키기 위해 직접 LED segment 에 25mA까지 제공할 수 있기 때문이다.
+
+![](https://github.com/chanystar/arduino/blob/master/7_segmentDisplay/7.PNG)
+
+----- 2020.06.17.
+
+
+
+
+
+
+
+
+
+
+  
 
 
 
