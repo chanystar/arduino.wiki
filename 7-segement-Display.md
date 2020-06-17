@@ -28,17 +28,20 @@
 
 1. CC(Common Cathode) : 공통 음극 디스플레이에서 LED segment 의 cathode 들은 논리적으로 "0" 또는  ground 에 연결되어 있다. 각각의 segment 들은 "HIGH" 또는 논리적으로 "1" 이 적용되면 불이 켜진다. 이 때, 각각의 Anode 터미널들은 전류를 제한하는 저항을 통해 순방향 바이어스 된다.
 
-![](https://www.electronics-tutorials.ws/wp-content/uploads/2018/05/articles-segment1.gif)
+![](https://github.com/chanystar/arduino/blob/master/7_segmentDisplay/2.PNG)
 
 2. CA(Common Anode) : 공통 양극 디스플리에서 LED segment 의 연결된 anode들은 논리적으로 "1"로 연결되어 있다. 각각의 segment 들은 하나의 ground, 논리적으로 "0" 또는 "LOW" 에 의해 불이 켜진다. 이때, 특정한 segment(a~g)의 Cathode로 적절히 전류를 제한하는 저항을 통해 이뤄진다.
  
-![](https://www.electronics-tutorials.ws/wp-content/uploads/2018/05/articles-segment2.gif)
+![](https://github.com/chanystar/arduino/blob/master/7_segmentDisplay/3.PNG)
 
 일반적으로 CA 가 인기가 많다. 그 이유는 많은 논리적인 회로들이 전류를 "source(방출)" 할 수 있는 것보다 "sink(수용)" 할 수 있기 때문이다. 또한 LED를 반대로 연결하는 것과 같이 CC display 는 하나의 회로에서 CA display 직접 교체되지 않기 때문에 직접 교체하는  경우, 발광이 발생하지 않는다. 
 
 표시되는 십진수에 따라 LED의 의 특정 세트는 순방향 바이어스이다. 예를들어, 숫자 0 을 표시하기 위해 우리는 여섯개의 LED segment(a,b,c,d,e, and f) 의 불을 켜야 할 필요가 있다. 따라서 다양한 숫자를 그림과 같이 7-segment display를 사용하여 표시할 수 있다.
 
-![](https://www.electronics-tutorials.ws/wp-content/uploads/2018/05/articles-segment3.gif)
+![](https://github.com/chanystar/arduino/blob/master/7_segmentDisplay/4.PNG)
+
+![](https://github.com/chanystar/arduino/blob/master/7_segmentDisplay/5.PNG)
+
 
 
 
