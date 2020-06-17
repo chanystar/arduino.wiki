@@ -1,6 +1,6 @@
 출처 : https://www.electronics-tutorials.ws/blog/7-segment-display-tutorial.html
 
-![](7_segmentDisplay/1.PNG)
+![](https://github.com/chanystar/arduino/blob/master/7_segmentDisplay/1.PNG)
 
 ### LED 또는 발광 다이오드는 광자 형태로 빛 에너지를 방출하는 고체광학 PN 접합 다이오드이다.
 
